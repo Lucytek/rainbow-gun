@@ -76,3 +76,7 @@ I tasti si possono cambiare in *Opzioni → Controlli*.
 ```
 
 Il jar finisce in `build/libs/`. Per provarla in sviluppo: `.\gradlew.bat runClient`.
+
+## Licenza
+
+Rilasciata sotto licenza [MIT](LICENSE).
