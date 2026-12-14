@@ -41,6 +41,6 @@ repo/
 
 ### Local only ###
 .claude/
-screenshots/
-anteprime/
+/screenshots/
+/anteprime/
 rainbow-gun-preview.html
