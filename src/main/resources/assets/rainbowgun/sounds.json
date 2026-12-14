@@ -1,0 +1,15 @@
+{
+  "gun.shot": { "subtitle": "subtitles.rainbowgun.gun.shot", "sounds": [ { "name": "rainbowgun:gun/shot", "attenuation_distance": 64 } ] },
+  "gun.dry": { "subtitle": "subtitles.rainbowgun.gun.dry", "sounds": [ "rainbowgun:gun/dry" ] },
+  "gun.open": { "subtitle": "subtitles.rainbowgun.gun.open", "sounds": [ "rainbowgun:gun/open" ] },
+  "gun.close": { "subtitle": "subtitles.rainbowgun.gun.close", "sounds": [ "rainbowgun:gun/close" ] },
+  "gun.eject": { "subtitle": "subtitles.rainbowgun.gun.eject", "sounds": [ "rainbowgun:gun/eject" ] },
+  "gun.insert": { "subtitle": "subtitles.rainbowgun.gun.insert", "sounds": [ "rainbowgun:gun/insert" ] },
+  "gun.spin": { "subtitle": "subtitles.rainbowgun.gun.spin", "sounds": [ "rainbowgun:gun/spin" ] },
+  "gun.click": { "sounds": [ "rainbowgun:gun/click" ] },
+  "fx.zap": { "subtitle": "subtitles.rainbowgun.fx.zap", "sounds": [ "rainbowgun:fx/zap" ] },
+  "fx.rise": { "subtitle": "subtitles.rainbowgun.fx.rise", "sounds": [ { "name": "rainbowgun:fx/rise", "attenuation_distance": 64 } ] },
+  "fx.fall": { "subtitle": "subtitles.rainbowgun.fx.fall", "sounds": [ { "name": "rainbowgun:fx/fall", "attenuation_distance": 64 } ] },
+  "fx.choir": { "subtitle": "subtitles.rainbowgun.fx.choir", "sounds": [ { "name": "rainbowgun:fx/choir", "attenuation_distance": 96 } ] },
+  "fx.impact": { "subtitle": "subtitles.rainbowgun.fx.impact", "sounds": [ { "name": "rainbowgun:fx/impact", "attenuation_distance": 96 } ] }
+}
