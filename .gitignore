@@ -40,7 +40,6 @@ repo/
 !**/src/**/repo/
 
 ### Local only ###
-.claude/
 /screenshots/
 /anteprime/
 rainbow-gun-preview.html
