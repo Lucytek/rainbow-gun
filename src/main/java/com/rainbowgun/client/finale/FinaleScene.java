@@ -41,7 +41,6 @@ final class FinaleScene {
     static final List<Petal> PETALS = new ArrayList<>();
     static final List<Piece> PIECES = new ArrayList<>();
     static final List<Sprout> SPROUTS = new ArrayList<>();
-    static final List<Shard> DUST = new ArrayList<>();
     static final Map<Identifier, RenderType> PIECE_TYPES = new HashMap<>();
     static RenderType pieceType = FxDraw.SOFT;
     static final Random RNG = new Random();

@@ -15,18 +15,12 @@ import static com.rainbowgun.client.finale.FinaleScene.*;
 final class FinaleImpact {
     private FinaleImpact() {}
 
-    /** Sparkles and dust. */
+    /** Sparkles. */
     static void drawDrift(Fx.Ctx ctx) {
         if (!GLITTER.isEmpty()) ctx.draw(FxDraw.ADD, (pose, vc) -> {
             for (Shard m : GLITTER) {
                 float a = Math.min(1, m.life / 12f);
                 FxDraw.star(vc, pose, ctx.cam(), m.pos, m.width * 2.2f, m.life * 0.2f, FxDraw.argb(a, m.color), ctx.basis());
-            }
-        });
-        if (!DUST.isEmpty()) ctx.draw(FxDraw.SMOKE, (pose, vc) -> {
-            for (Shard d : DUST) {
-                float a = 0.3f * Math.min(1, d.life / 14f) * Math.min(1, (d.max - d.life) / 4f);
-                FxDraw.sprite(vc, pose, ctx.cam(), d.pos, d.width, d.life * 0.04f, FxDraw.argb(a, d.color), FxDraw.FULL_BRIGHT, ctx.basis());
             }
         });
     }

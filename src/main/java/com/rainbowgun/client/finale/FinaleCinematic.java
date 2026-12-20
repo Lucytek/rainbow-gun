@@ -96,7 +96,6 @@ public final class FinaleCinematic {
         PETALS.clear();
         PIECES.clear();
         SPROUTS.clear();
-        DUST.clear();
         hiddenType = null;
         shake = 0;
     }
@@ -227,13 +226,6 @@ public final class FinaleCinematic {
             m.life--;
         }
         GLITTER.removeIf(m -> m.life <= 0);
-        for (Shard d : DUST) {
-            d.vel = d.vel.scale(0.92);
-            d.pos = d.pos.add(d.vel);
-            d.width += 0.04f;
-            d.life--;
-        }
-        DUST.removeIf(d -> d.life <= 0);
         for (Shard s : SHARDS) {
             s.vel = s.vel.scale(0.9).add(0, -0.01, 0);
             s.pos = s.pos.add(s.vel);
