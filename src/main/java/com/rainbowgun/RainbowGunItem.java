@@ -1,5 +1,6 @@
 package com.rainbowgun;
 
+import com.rainbowgun.effect.PrismEffects;
 import com.rainbowgun.net.GunAnimPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

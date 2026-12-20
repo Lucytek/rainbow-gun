@@ -1,6 +1,8 @@
 package com.rainbowgun.mixin;
 
-import com.rainbowgun.client.FinaleCinematic;
+import com.rainbowgun.client.CameraShot;
+import com.rainbowgun.client.finale.FinaleCamera;
+import com.rainbowgun.client.mini.MiniCamera;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.world.phys.Vec3;
@@ -27,8 +29,8 @@ public abstract class CameraMixin {
 
     @Inject(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;alignWithEntity(F)V", shift = At.Shift.AFTER))
     private void rainbowgun$director(DeltaTracker deltaTracker, CallbackInfo ci) {
-        FinaleCinematic.Shot shot = FinaleCinematic.camera(position(), yRot(), xRot());
-        if (shot == null) shot = com.rainbowgun.client.MiniCinematic.camera(position(), yRot(), xRot());
+        CameraShot shot = FinaleCamera.camera(position(), yRot(), xRot());
+        if (shot == null) shot = MiniCamera.camera(position(), yRot(), xRot());
         if (shot == null) return;
         // close to the eyes (leaving or coming back) the camera stays "inside": never the player's own face
         detached = shot.pos().distanceToSqr(position()) > 2.2 * 2.2;

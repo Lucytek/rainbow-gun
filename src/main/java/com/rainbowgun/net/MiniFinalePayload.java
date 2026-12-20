@@ -9,8 +9,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Server -> client: 7 hits in a row of one colour on the same target. The client plays that colour's
- * mini cinematic (see {@code client.MiniCinematic}); the timeline is shared through
- * {@link com.rainbowgun.PrismEffects#miniImpact(int)}.
+ * mini cinematic (see {@code client.mini.MiniCinematic}); the timeline is shared through
+ * {@link com.rainbowgun.effect.FinaleTimeline#miniImpact}.
  */
 public record MiniFinalePayload(int entityId, int shooterId, int round, Vec3 center, float height) implements CustomPacketPayload {
     public static final Type<MiniFinalePayload> TYPE = new Type<>(RainbowGun.id("mini_finale"));

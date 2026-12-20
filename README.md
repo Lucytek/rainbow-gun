@@ -77,6 +77,29 @@ I tasti si possono cambiare in *Opzioni → Controlli*.
 
 Il jar finisce in `build/libs/`. Per provarla in sviluppo: `.\gradlew.bat runClient`.
 
+## Com'è organizzato il codice
+
+Tutto sta in `src/main/java/com/rainbowgun`.
+
+| File | Ruolo |
+|---|---|
+| `RainbowGun`, `RainbowGunItem`, `CommonEvents` | Registrazioni, l'arma, eventi comuni |
+| `Round`, `Drum`, `PrismMarks` | I 7 colori, il tamburo, i segni lasciati sul bersaglio |
+| `Scheduler`, `GunTimings` | Azioni ritardate e durate delle animazioni |
+| `effect/PrismEffects` | Lato server di uno sparo: mira, combinazioni, danno |
+| `effect/RoundEffects`, `TargetState` | Cosa fa ogni proiettile e cosa sta subendo il bersaglio |
+| `effect/PrismFinale`, `MiniFinale`, `MiniFinaleSounds` | I finali lato server |
+| `effect/FinaleTimeline` | Tempi e misure dei finali, condivisi tra server e client |
+| `net/` | Pacchetti tra server e client |
+| `client/RainbowGunClient` | Tasti, HUD ed eventi del client |
+| `client/gun/`, `client/render/` | Modello, animazioni e disegno dell'arma |
+| `client/fx/` | Effetti dei singoli proiettili (`FireAura`, `Blast`, `Bolt`, `Roots`, `Ice`, `Lift`, `VoidBurst`) e di sparo |
+| `client/finale/` | Cinematica del Prisma completo: scena, cielo, nubi, raggio, impatto, titolo, camera |
+| `client/mini/` | Mini finali: una scena per colore (`PhoenixScene`, `FireworkScene`, ...), più corpo, particelle, titolo e camera |
+| `client/Dev*`, `AutoTestFlag` | Prove automatiche, attive solo in sviluppo |
+| `mixin/` | Agganci a camera, cielo e finestra del gioco |
+| `tools/` | Generatori di suoni, texture e modelli |
+
 ## Licenza
 
 Rilasciata sotto licenza [MIT](LICENSE).

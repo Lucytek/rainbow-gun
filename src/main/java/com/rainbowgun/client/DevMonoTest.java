@@ -1,10 +1,11 @@
 package com.rainbowgun.client;
 
 import com.rainbowgun.Drum;
-import com.rainbowgun.PrismEffects;
 import com.rainbowgun.RainbowGun;
 import com.rainbowgun.RainbowGunItem;
 import com.rainbowgun.Round;
+import com.rainbowgun.client.mini.MiniCinematic;
+import com.rainbowgun.effect.FinaleTimeline;
 import com.rainbowgun.net.GunActionPayload;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
@@ -199,8 +200,8 @@ public final class DevMonoTest {
             }
             case 5 -> {
                 int age = MiniCinematic.age();
-                int hit = PrismEffects.miniImpact(Round.of(colour));
-                int gone = PrismEffects.miniGone(Round.of(colour));
+                int hit = FinaleTimeline.miniImpact(Round.of(colour));
+                int gone = FinaleTimeline.miniGone(Round.of(colour));
                 int[] want = {10, 20, 28, hit - 3, hit + 2, hit + 7, hit + 14, gone + 2, gone + 14};
                 if (age != lastAge) for (int a : want) if (a == age) shot(mc, String.format("mini_%d_%03d", colour, age));
                 lastAge = age;

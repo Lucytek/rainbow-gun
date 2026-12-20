@@ -1,8 +1,9 @@
 package com.rainbowgun.client;
 
-import com.rainbowgun.PrismEffects;
 import com.rainbowgun.RainbowGun;
 import com.rainbowgun.RainbowGunItem;
+import com.rainbowgun.client.finale.FinaleCinematic;
+import com.rainbowgun.effect.FinaleTimeline;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -185,6 +186,6 @@ public final class DevAutoTest {
     private static int phaseShotsBefore;
 
     static {
-        if (AutoTestFlag.ENABLED) log("enabled, scenario " + AutoTestFlag.SCENARIO + ", finale impact at " + PrismEffects.FINALE_IMPACT);
+        if (AutoTestFlag.ENABLED) log("enabled, scenario " + AutoTestFlag.SCENARIO + ", finale impact at " + FinaleTimeline.FINALE_IMPACT);
     }
 }

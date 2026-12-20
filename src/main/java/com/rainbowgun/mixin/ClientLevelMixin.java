@@ -1,6 +1,6 @@
 package com.rainbowgun.mixin;
 
-import com.rainbowgun.client.FinaleCinematic;
+import com.rainbowgun.client.finale.FinaleSky;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.attribute.EnvironmentAttributeSystem;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -17,10 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ClientLevelMixin {
     @Inject(method = "addEnvironmentAttributeLayers", at = @At("RETURN"))
     private void rainbowgun$finaleSky(EnvironmentAttributeSystem.Builder builder, CallbackInfoReturnable<EnvironmentAttributeSystem.Builder> cir) {
-        builder.addTimeBasedLayer(EnvironmentAttributes.SKY_COLOR, (value, tick) -> FinaleCinematic.skyColor(value));
-        builder.addTimeBasedLayer(EnvironmentAttributes.FOG_COLOR, (value, tick) -> FinaleCinematic.fogColor(value));
-        builder.addTimeBasedLayer(EnvironmentAttributes.CLOUD_COLOR, (value, tick) -> FinaleCinematic.cloudColor(value));
-        builder.addTimeBasedLayer(EnvironmentAttributes.STAR_BRIGHTNESS, (value, tick) -> FinaleCinematic.starBrightness(value));
-        builder.addTimeBasedLayer(EnvironmentAttributes.SKY_LIGHT_FACTOR, (value, tick) -> FinaleCinematic.skyLight(value));
+        builder.addTimeBasedLayer(EnvironmentAttributes.SKY_COLOR, (value, tick) -> FinaleSky.skyColor(value));
+        builder.addTimeBasedLayer(EnvironmentAttributes.FOG_COLOR, (value, tick) -> FinaleSky.fogColor(value));
+        builder.addTimeBasedLayer(EnvironmentAttributes.CLOUD_COLOR, (value, tick) -> FinaleSky.cloudColor(value));
+        builder.addTimeBasedLayer(EnvironmentAttributes.STAR_BRIGHTNESS, (value, tick) -> FinaleSky.starBrightness(value));
+        builder.addTimeBasedLayer(EnvironmentAttributes.SKY_LIGHT_FACTOR, (value, tick) -> FinaleSky.skyLight(value));
     }
 }

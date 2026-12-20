@@ -6,9 +6,14 @@ import com.rainbowgun.PrismMarks;
 import com.rainbowgun.RainbowGun;
 import com.rainbowgun.RainbowGunItem;
 import com.rainbowgun.Round;
+import com.rainbowgun.client.finale.FinaleCinematic;
+import com.rainbowgun.client.finale.FinaleTitle;
 import com.rainbowgun.client.fx.FxManager;
 import com.rainbowgun.client.gun.GunAnims;
 import com.rainbowgun.client.gun.GunItemModel;
+import com.rainbowgun.client.mini.MiniBody;
+import com.rainbowgun.client.mini.MiniCinematic;
+import com.rainbowgun.client.mini.MiniTitle;
 import com.rainbowgun.net.GunActionPayload;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -90,8 +95,8 @@ public final class RainbowGunClient {
                 graphics.fill(0, 0, w, bh, 0xFF000000);
                 graphics.fill(0, h - bh, w, h, 0xFF000000);
             }
-            FinaleCinematic.drawTitle(graphics, Minecraft.getInstance().font);
-            MiniCinematic.drawTitle(graphics, Minecraft.getInstance().font);
+            FinaleTitle.draw(graphics, Minecraft.getInstance().font);
+            MiniTitle.draw(graphics, Minecraft.getInstance().font);
             float a = Math.max(FinaleCinematic.flashAlpha(), MiniCinematic.flashAlpha());
             if (a > 0) graphics.fill(0, 0, w, h, (int) (a * 255) << 24 | 0xFFFFFF);
         });
@@ -113,12 +118,12 @@ public final class RainbowGunClient {
             event.setCanceled(true);
             return;
         }
-        MiniCinematic.preRender(event.getRenderState(), event.getPoseStack());
+        MiniBody.preRender(event.getRenderState(), event.getPoseStack());
     }
 
     @SubscribeEvent
     static void afterLiving(RenderLivingEvent.Post<?, ?, ?> event) {
-        MiniCinematic.postRender(event.getRenderState(), event.getPoseStack());
+        MiniBody.postRender(event.getRenderState(), event.getPoseStack());
     }
 
     /** The camera is somewhere else during the finale: no first-person hands. */

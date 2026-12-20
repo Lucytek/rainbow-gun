@@ -3,7 +3,8 @@ package com.rainbowgun.client.fx;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.rainbowgun.RainbowGun;
 import com.rainbowgun.Round;
-import com.rainbowgun.client.FinaleCinematic;
+import com.rainbowgun.client.finale.FinaleCinematic;
+import com.rainbowgun.client.mini.MiniCinematic;
 import com.rainbowgun.net.FxPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -50,19 +51,19 @@ public final class FxManager {
     public static void onPayload(FxPayload p) {
         switch (p.kind()) {
             case FxPayload.SHOT -> add(new ShotFx(p.entityId(), p.a(), p.b(), Round.of(Math.floorMod(p.data() & 15, Round.COUNT)), (p.data() & 16) != 0));
-            case FxPayload.FIRE -> add(new StatusFx.FireAura(p.entityId(), p.data()));
-            case FxPayload.BLAST -> add(new StatusFx.Blast(p.a()));
-            case FxPayload.BOLT -> add(new StatusFx.Bolt(p.entityId(), p.a(), p.data()));
-            case FxPayload.ROOTS -> add(new StatusFx.Roots(p.entityId(), p.a(), p.data()));
+            case FxPayload.FIRE -> add(new FireAura(p.entityId(), p.data()));
+            case FxPayload.BLAST -> add(new Blast(p.a()));
+            case FxPayload.BOLT -> add(new Bolt(p.entityId(), p.a(), p.data()));
+            case FxPayload.ROOTS -> add(new Roots(p.entityId(), p.a(), p.data()));
             case FxPayload.ICE -> {
-                end(p.entityId(), StatusFx.Ice.class);
-                add(new StatusFx.Ice(p.entityId(), p.data()));
+                end(p.entityId(), Ice.class);
+                add(new Ice(p.entityId(), p.data()));
             }
-            case FxPayload.LIFT -> add(new StatusFx.Lift(p.entityId(), p.a(), p.data()));
-            case FxPayload.VOID -> add(new StatusFx.VoidBurst(p.a()));
-            case FxPayload.ROOTS_BREAK -> end(p.entityId(), StatusFx.Roots.class);
-            case FxPayload.ICE_SHATTER -> end(p.entityId(), StatusFx.Ice.class);
-            case FxPayload.LIFT_END -> end(p.entityId(), StatusFx.Lift.class);
+            case FxPayload.LIFT -> add(new Lift(p.entityId(), p.a(), p.data()));
+            case FxPayload.VOID -> add(new VoidBurst(p.a()));
+            case FxPayload.ROOTS_BREAK -> end(p.entityId(), Roots.class);
+            case FxPayload.ICE_SHATTER -> end(p.entityId(), Ice.class);
+            case FxPayload.LIFT_END -> end(p.entityId(), Lift.class);
             default -> {}
         }
     }
@@ -91,6 +92,6 @@ public final class FxManager {
         Fx.Ctx ctx = new Fx.Ctx(event.getSubmitNodeCollector(), ps, camera.pos, partial, FxDraw.Basis.of(camera.orientation), mc.level);
         for (Fx fx : ACTIVE) fx.submit(ctx);
         FinaleCinematic.submit(ctx);
-        com.rainbowgun.client.MiniCinematic.submit(ctx);
+        MiniCinematic.submit(ctx);
     }
 }

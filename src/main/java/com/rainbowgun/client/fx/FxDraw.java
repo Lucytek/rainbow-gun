@@ -3,10 +3,13 @@ package com.rainbowgun.client.fx;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.rainbowgun.RainbowGun;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -52,6 +55,12 @@ public final class FxDraw {
 
     public static Vector3f rel(Vec3 p, Vec3 cam) {
         return new Vector3f((float) (p.x - cam.x), (float) (p.y - cam.y), (float) (p.z - cam.z));
+    }
+
+    /** Light at a point of the world, never darker than {@code minBlock}. */
+    public static int light(ClientLevel level, Vec3 p, int minBlock) {
+        int l = LightCoordsUtil.getLightCoords(level, BlockPos.containing(p));
+        return LightCoordsUtil.pack(Math.max(minBlock, LightCoordsUtil.block(l)), LightCoordsUtil.sky(l));
     }
 
     public static int argb(float a, int rgb) {
