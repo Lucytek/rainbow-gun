@@ -80,3 +80,7 @@ Il jar finisce in `build/libs/`. Per provarla in sviluppo: `.\gradlew.bat runCli
 ## Licenza
 
 Rilasciata sotto licenza [MIT](LICENSE).
+
+---
+
+Sviluppato da [Lucytek](https://github.com/Lucytek).
