@@ -1,0 +1,10 @@
+accessWidener	v2	official
+# Display entities are used for the green vines and the blue ice block (server side, no custom rendering)
+accessible	method	net/minecraft/world/entity/Display	setTransformation	(Lcom/mojang/math/Transformation;)V
+accessible	method	net/minecraft/world/entity/Display	setTransformationInterpolationDuration	(I)V
+accessible	method	net/minecraft/world/entity/Display	setTransformationInterpolationDelay	(I)V
+accessible	method	net/minecraft/world/entity/Display	setPosRotInterpolationDuration	(I)V
+accessible	method	net/minecraft/world/entity/Display$BlockDisplay	setBlockState	(Lnet/minecraft/world/level/block/state/BlockState;)V
+# To add the model type of the gun and the pipeline of the glows
+accessible	field	net/minecraft/client/renderer/item/ItemModels	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+accessible	method	net/minecraft/client/renderer/RenderPipelines	register	(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lcom/mojang/blaze3d/pipeline/RenderPipeline;

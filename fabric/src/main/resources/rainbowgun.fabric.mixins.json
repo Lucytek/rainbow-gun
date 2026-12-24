@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.rainbowgun.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SwapHandsMixin"
+  ],
+  "client": [
+    "ArmPoseMixin",
+    "CameraMixin",
+    "ClicksMixin",
+    "HandsMixin",
+    "LivingRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

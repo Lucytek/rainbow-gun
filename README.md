@@ -5,7 +5,7 @@
 <h1 align="center">Rainbow Gun</h1>
 
 <p align="center">
-  Una mod per <b>Minecraft 26.2</b> (NeoForge): un revolver a 7 colpi con proiettili arcobaleno,<br>
+  Una mod per <b>Minecraft 26.2</b> (NeoForge e Fabric): un revolver a 7 colpi con proiettili arcobaleno,<br>
   ognuno con il suo potere, e finali cinematici quando li combini.
 </p>
 
@@ -63,11 +63,18 @@ I tasti si possono cambiare in *Opzioni → Controlli*.
 - **Rainbow Gun**: lingotti di ferro, diamante, frammento di ametista, lingotto d'oro e tronco di quercia scura scortecciato.
 - **Proiettili** (4 alla volta): pepita d'oro + polvere da sparo + frammento di ametista + la tintura del colore.
 
-## Requisiti
+## Come si installa
 
-- Minecraft **26.2**
-- NeoForge **26.2.0.95**
-- Java **25**
+Scarica il jar per il tuo loader dalla pagina [Releases](https://github.com/Lucytek/rainbow-gun/releases) e mettilo nella cartella `mods`.
+
+| | NeoForge | Fabric |
+|---|---|---|
+| Minecraft | **26.2** | **26.2** |
+| Loader | NeoForge **26.2.0.95** o successivo | Fabric Loader **0.20.1** o successivo |
+| Altre mod | nessuna | [Fabric API](https://modrinth.com/mod/fabric-api) **0.161.1** o successiva |
+| Java | **25** | **25** |
+
+Su un server la mod va installata sia sul server sia su ogni giocatore, con lo stesso loader.
 
 ## Compilare
 
@@ -75,23 +82,32 @@ I tasti si possono cambiare in *Opzioni → Controlli*.
 .\gradlew.bat build
 ```
 
-Il jar finisce in `build/libs/`. Per provarla in sviluppo: `.\gradlew.bat runClient`.
+I jar finiscono in `neoforge/build/libs/` e `fabric/build/libs/`. Per provarla in sviluppo: `.\gradlew.bat :neoforge:runClient` oppure `.\gradlew.bat :fabric:runClient`.
 
 ## Com'è organizzato il codice
 
-Tutto sta in `src/main/java/com/rainbowgun`.
+Quasi tutto è in `common/` ed è uguale per i due loader; `neoforge/` e `fabric/` lo collegano ciascuno ai propri eventi.
+
+| Cartella | Ruolo |
+|---|---|
+| `common/` | La mod: arma, effetti, finali, suoni, texture, ricette |
+| `neoforge/` | `RainbowGunNeoForge` e `NeoForgeClient` (avvio ed eventi), `NeoForgePlatform` |
+| `fabric/` | `RainbowGunFabric` e `FabricClient` (avvio ed eventi), `FabricPlatform`, più i mixin dove Fabric non ha un evento |
+
+Dentro `common/src/main/java/com/rainbowgun`:
 
 | File | Ruolo |
 |---|---|
-| `RainbowGun`, `RainbowGunItem`, `CommonEvents` | Registrazioni, l'arma, eventi comuni |
+| `RainbowGun`, `RainbowGunItem` | Registrazioni e l'arma |
+| `platform/Platform` | Le poche cose che NeoForge e Fabric fanno in modo diverso |
 | `Round`, `Drum`, `PrismMarks` | I 7 colori, il tamburo, i segni lasciati sul bersaglio |
 | `Scheduler`, `GunTimings` | Azioni ritardate e durate delle animazioni |
 | `effect/PrismEffects` | Lato server di uno sparo: mira, combinazioni, danno |
 | `effect/RoundEffects`, `TargetState` | Cosa fa ogni proiettile e cosa sta subendo il bersaglio |
 | `effect/PrismFinale`, `MiniFinale`, `MiniFinaleSounds` | I finali lato server |
 | `effect/FinaleTimeline` | Tempi e misure dei finali, condivisi tra server e client |
-| `net/` | Pacchetti tra server e client |
-| `client/RainbowGunClient` | Tasti, HUD ed eventi del client |
+| `net/` | Pacchetti tra server e client (elenco in `Payloads`) |
+| `client/RainbowGunClient` | Tasti, HUD, rinculo e clic: i metodi che i loader chiamano dai loro eventi |
 | `client/gun/`, `client/render/` | Modello, animazioni e disegno dell'arma |
 | `client/fx/` | Effetti dei singoli proiettili (`FireAura`, `Blast`, `Bolt`, `Roots`, `Ice`, `Lift`, `VoidBurst`) e di sparo |
 | `client/fx/trail/` | Le scie dei colpi in 3D: `Trail` è la base comune, poi una classe per colore; `ShotPath` è la traiettoria |
@@ -99,8 +115,8 @@ Tutto sta in `src/main/java/com/rainbowgun`.
 | `client/finale/` | Cinematica del Prisma completo: scena, cielo, nubi, raggio, impatto, titolo, camera |
 | `client/mini/` | Mini finali: una scena per colore (`PhoenixScene`, `FireworkScene`, ...), più corpo, corpo a pezzi (`BodyChunks`), particelle, titolo e camera |
 | `client/Dev*`, `AutoTestFlag` | Prove automatiche, attive solo in sviluppo |
-| `mixin/` | Agganci a camera, cielo e finestra del gioco |
-| `tools/` | Generatori di suoni, texture e modelli |
+| `mixin/` | Agganci a cielo e finestra del gioco (quello della camera è in ogni loader) |
+| `tools/` (nella cartella principale) | Generatori di suoni, texture e modelli |
 
 ## Licenza
 

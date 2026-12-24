@@ -22,7 +22,7 @@ import static java.lang.foreign.ValueLayout.JAVA_LONG;
  */
 public class GenSounds {
     static final int RATE = 44100;
-    static final Path OUT = Path.of("src/main/resources/assets/rainbowgun/sounds");
+    static final Path OUT = Path.of("common/src/main/resources/assets/rainbowgun/sounds");
     static Random rnd = new Random(1);
 
     // ================================================================== DSP helpers

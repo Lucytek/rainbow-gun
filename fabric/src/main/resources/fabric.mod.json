@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Un revolver a 7 colpi, uno per ogni colore dell'arcobaleno.\\nColpisci lo stesso bersaglio con tutti e 7 per completare il Prisma e far cadere l'arcobaleno.",
+  "authors": [
+    "Lucytek"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Lucytek/rainbow-gun",
+    "sources": "https://github.com/Lucytek/rainbow-gun",
+    "issues": "https://github.com/Lucytek/rainbow-gun/issues"
+  },
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.rainbowgun.fabric.RainbowGunFabric"
+    ],
+    "client": [
+      "com.rainbowgun.fabric.FabricClient"
+    ]
+  },
+  "accessWidener": "${mod_id}.accesswidener",
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

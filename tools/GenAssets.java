@@ -14,7 +14,7 @@ import java.util.Random;
  * The bullet item icons were drawn earlier and are left untouched.
  */
 public class GenAssets {
-    static final Path ROOT = Path.of("src/main/resources/assets/rainbowgun/textures");
+    static final Path ROOT = Path.of("common/src/main/resources/assets/rainbowgun/textures");
 
     // ------------------------------------------------------------------ noise
 

@@ -1,0 +1,39 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/rainbowgun.accesswidener')
+
+    runs {
+        client {
+            // the same scripted tests as NeoForge, see neoforge/build.gradle
+            if (System.getenv('RG_AUTOTEST')) {
+                property 'rainbowgun.autotest', System.getenv('RG_AUTOTEST')
+                programArgs '--quickPlaySingleplayer', 'New World', '--width', '1280', '--height', '720'
+            }
+            if (System.getenv('RG_HEADLESS')) property 'rainbowgun.headless', 'true'
+        }
+    }
+}
+
+// Fills in the ${...} values of fabric.mod.json from gradle.properties
+processResources {
+    var values = [
+            minecraft_version    : minecraft_version,
+            fabric_loader_version: fabric_loader_version,
+            fabric_version       : fabric_version,
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_license          : mod_license,
+            mod_version          : mod_version,
+    ]
+    inputs.properties values
+    filesMatching('fabric.mod.json') { expand values }
+}
