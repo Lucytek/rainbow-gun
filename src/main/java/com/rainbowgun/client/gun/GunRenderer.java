@@ -59,7 +59,7 @@ public final class GunRenderer implements SpecialModelRenderer<GunState> {
         // ejected casings, in the crane frame so the spin does not drag them
         for (float[] c : p.casings) {
             int j = (int) c[0];
-            double a = Math.toRadians(chamberAngle(j) + p.spin);
+            double a = Math.toRadians(chamberAngle(j) + c[6]);
             ps.pushPose();
             ps.translate((float) Math.cos(a) * CHAMBER_R + c[2], CYL_Y + (float) Math.sin(a) * CHAMBER_R + c[3], -CYL_REAR_U + c[1]);
             ps.mulPose(Axis.XP.rotationDegrees(c[4]));
@@ -80,10 +80,11 @@ public final class GunRenderer implements SpecialModelRenderer<GunState> {
                 if (chamber[j] == GunAnimator.LOADED) {
                     FRONT_TIP[j].emit(pose, vc, light, overlay, color);
                     REAR_LOADED[j].emit(pose, vc, light, overlay);
-                } else {
-                    FRONT_HOLE[j].emit(pose, vc, light, overlay);
-                    (chamber[j] == GunAnimator.SPENT ? REAR_SPENT[j] : REAR_EMPTY[j]).emit(pose, vc, light, overlay);
+                } else if (chamber[j] == GunAnimator.SPENT) {
+                    CASE_MOUTH[j].emit(pose, vc, light, overlay);
+                    REAR_SPENT[j].emit(pose, vc, light, overlay);
                 }
+                // an empty chamber draws nothing: its bore is open, you see through it
             }
         });
         snc.submitCustomGeometry(ps, GLOW, (pose, vc) -> {

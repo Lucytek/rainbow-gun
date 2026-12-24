@@ -18,8 +18,11 @@ import static com.rainbowgun.client.fx.Easing.*;
 import static com.rainbowgun.client.mini.MiniParticles.*;
 import static com.rainbowgun.client.mini.MiniScene.*;
 
-/** Violet: a crack opens in the air and the target crumbles into it. */
+/** Violet: a crack opens in the air, the target breaks apart and its pieces are sucked in one by one. */
 final class CrackScene {
+    /** The body starts to break. */
+    private static final int BREAK = 10;
+
     private CrackScene() {}
 
     static Vec3 crackCenter() {
@@ -39,10 +42,11 @@ final class CrackScene {
 
     static void tick(ClientLevel level, @Nullable Entity e) {
         Vec3 k = crackCenter();
-        if (age >= 10 && age < hit && e != null) {
+        if (age == BREAK && e != null) BodyChunks.shatter(e, k, side.scale(-1), crackLength() * 0.3, BREAK, hit);
+        if (age >= BREAK && age < hit && e != null) {
             AABB box = e.getBoundingBox();
             float f = (age - 10) / (float) (hit - 10);
-            for (int i = 0; i < 6 + (int) (18 * f); i++) {
+            for (int i = 0; i < 3 + (int) (5 * f); i++) {
                 Spark m = new Spark();
                 m.pos = new Vec3(Mth.lerp(RNG.nextDouble(), box.minX, box.maxX), Mth.lerp(RNG.nextDouble(), box.minY, box.maxY), Mth.lerp(RNG.nextDouble(), box.minZ, box.maxZ));
                 m.vel = randomDir().scale(0.03);
@@ -70,9 +74,10 @@ final class CrackScene {
         if (age == hit) {
             shake = 0.5f;
             flash = 0.2f;
-            for (int i = 0; i < 90; i++) {
+            for (int i = 0; i < 30; i++) {
                 Spark m = new Spark();
-                m.pos = lastCenter.add(randomDir().scale(RNG.nextDouble() * width));
+                // the last pieces are in: a puff of crumbs at the mouth of the crack
+                m.pos = k.add(randomDir().scale(0.7 + RNG.nextDouble() * 0.6));
                 m.vel = randomDir().scale(0.1);
                 m.max = m.life = 30;
                 m.color = RNG.nextBoolean() ? 0xBF5AF2 : 0xE0A8FF;
@@ -159,6 +164,7 @@ final class CrackScene {
                 FxDraw.dot(vc, pose, cam, m.pos, m.width * 2.6f, FxDraw.argb(0.7f * a, m.color), ctx.basis());
             }
         });
+        BodyChunks.draw(ctx, t);
         // the crumbs of the body: little cubes of its own skin, sucked toward the crack
         int light = FxDraw.light(ctx.level(), center, 10);
         ctx.draw(pieceType, (pose, vc) -> {

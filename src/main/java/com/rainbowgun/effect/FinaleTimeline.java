@@ -43,7 +43,7 @@ public final class FinaleTimeline {
             case GREEN -> 38;     // pulled all the way under
             case BLUE -> 30;      // the crystal shatters
             case INDIGO -> 36;    // crushed into the point of light
-            case VIOLET -> 36;    // the last of it is sucked into the crack
+            case VIOLET -> 46;    // the last piece of it is sucked into the crack
         };
     }
 

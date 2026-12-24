@@ -5,13 +5,10 @@ import com.rainbowgun.RainbowGun;
 import com.rainbowgun.Round;
 import com.rainbowgun.Scheduler;
 import com.rainbowgun.net.MiniFinalePayload;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -23,8 +20,6 @@ import static com.rainbowgun.effect.TargetState.state;
 
 /** Server side of the one-colour mini finales: moves the target along the scene, then kills it. */
 final class MiniFinale {
-    private static final Identifier SHRINK = RainbowGun.id("mini_finale_shrink");
-
     private MiniFinale() {}
 
     static void start(ServerLevel level, ServerPlayer shooter, LivingEntity t, Round round) {
@@ -48,12 +43,10 @@ final class MiniFinale {
         MiniFinalePayload payload = new MiniFinalePayload(t.getId(), shooter.getId(), round.ordinal(), c, h);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(c) < 160 * 160) PacketDistributor.sendToPlayer(p, payload);
 
-        var shrink = t.getAttribute(Attributes.SCALE);
         Scheduler.every(k -> {
             if (k >= gone || !t.isAlive()) return false;
             float f = Math.min(1, k / (float) hit);
             Vec3 at = base;
-            double scale = 0;
             switch (round) {
                 case ORANGE -> {
                     // a beat on the ground while the fuse fizzes, then up like a rocket
@@ -76,18 +69,14 @@ final class MiniFinale {
                     double a = 9 * f * f + f * 3;
                     at = base.add(Math.cos(a) * r, (orbitHeight(h) - h / 2) * lift, Math.sin(a) * r);
                 }
-                case VIOLET -> {
-                    at = base.add(0, 0.3 * Math.min(1, k / 10.0), 0);
-                    scale = k < 10 ? 0 : -0.9 * Math.pow((k - 10) / (double) (hit - 10), 1.2);
-                }
+                // hangs still while the clients break its body apart piece by piece
+                case VIOLET -> at = base.add(0, 0.3 * Math.min(1, k / 10.0), 0);
                 default -> {}
             }
             t.setNoGravity(true);
             t.setDeltaMovement(Vec3.ZERO);
             t.setPos(at.x, at.y, at.z);
             if (round == Round.INDIGO) t.setYRot(t.getYRot() + 25);
-            if (shrink != null && scale != 0) shrink.addOrReplacePermanentModifier(new AttributeModifier(
-                    SHRINK, scale, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             t.hurtMarked = true;
             return true;
         });
@@ -98,7 +87,6 @@ final class MiniFinale {
             Vec3 at = t.isAlive() ? center(t) : c;
             t.setInvulnerable(false);
             t.setInvisible(true);
-            if (shrink != null) shrink.removeModifier(SHRINK);
             // the loot lands where it can be picked up: on the ground under it (the rocket's rains down)
             if (round != Round.ORANGE) t.setPos(base.x, base.y, base.z);
             t.setNoGravity(false);

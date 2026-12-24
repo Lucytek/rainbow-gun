@@ -4,6 +4,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -20,6 +21,17 @@ final class EffectKit {
 
     static void send(ServerLevel level, Vec3 at, CustomPacketPayload payload) {
         PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, FX_RADIUS, payload);
+    }
+
+    static void hurt(ServerLevel level, LivingEntity t, DamageSource source, float amount) {
+        t.invulnerableTime = 0;
+        t.hurtServer(level, source, amount);
+    }
+
+    /** Hurts without killing: the target keeps at least half a heart, so its finale can still play. */
+    static void hurtSparing(ServerLevel level, LivingEntity t, DamageSource source, float amount) {
+        // never quite zero: the hit must still be felt (red flash, sound)
+        hurt(level, t, source, Math.max(0.001f, Math.min(amount, t.getHealth() - 1)));
     }
 
     static void play(ServerLevel level, Vec3 at, SoundEvent sound, float volume, float pitch) {

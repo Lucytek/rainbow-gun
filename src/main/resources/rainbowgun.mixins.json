@@ -6,6 +6,8 @@
   "client": [
     "CameraMixin",
     "ClientLevelMixin",
+    "HeadlessMixin",
+    "HeadlessStartMixin",
     "WindowMixin"
   ],
   "injectors": {

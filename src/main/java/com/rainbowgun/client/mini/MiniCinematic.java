@@ -10,6 +10,7 @@ import com.rainbowgun.net.MiniFinalePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -59,6 +60,7 @@ public final class MiniCinematic {
         }
         MiniParticles.clear();
         MiniBody.reset();
+        BodyChunks.clear();
         Vec3 toPlayer = mc.player.position().subtract(ground).multiply(1, 0, 1);
         if (toPlayer.lengthSqr() < 1e-4) toPlayer = mc.player.getViewVector(1).scale(-1).multiply(1, 0, 1);
         side = toPlayer.normalize();
@@ -103,6 +105,8 @@ public final class MiniCinematic {
 
     /** The target is destroyed at the strike: hide whatever is left of it (dying body, armour). */
     public static boolean hides(EntityRenderState state) {
+        // violet: from the first crack on, the body is drawn as its own broken pieces
+        if (BodyChunks.broken() && state instanceof LivingEntityRenderState living && MiniBody.isTarget(living)) return true;
         if (!active || age < gone || age > gone + 60 || hiddenType == null || state.entityType != hiddenType) return false;
         double dx = state.x - lastCenter.x, dz = state.z - lastCenter.z;
         double gx = state.x - ground.x, gz = state.z - ground.z;

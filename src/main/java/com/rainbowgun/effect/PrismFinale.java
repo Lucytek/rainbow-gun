@@ -50,6 +50,8 @@ final class PrismFinale {
         if (s.finale || !t.isAlive()) return;
         s.finale = true;
         s.floating = false;
+        // nothing else may kill it before the impact (daylight, other mobs)
+        t.setInvulnerable(true);
         // whatever it was doing (floating, drifting), the prism pins it to the ground under it
         Vec3 from = t.position();
         HitResult floor = level.clip(new ClipContext(from.add(0, 0.5, 0), from.add(0, -24, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, t));
@@ -104,6 +106,7 @@ final class PrismFinale {
         t.syncData(RainbowGun.MARKS);
 
         // instant kill, credited to the shooter (loot + experience)
+        t.setInvulnerable(false);
         if (t.isAlive()) {
             t.setLastHurtByPlayer(shooter, 100);
             t.invulnerableTime = 0;

@@ -34,10 +34,16 @@ public abstract class Fx {
         return entityId >= 0 ? level.getEntity(entityId) : null;
     }
 
+    /**
+     * Entity layers (horse markings, saddles, armour) are drawn in orders 1 and up. The glows write depth, so
+     * drawn before those layers they would hide them: effects always go last.
+     */
+    private static final int AFTER_ENTITY_LAYERS = 1000;
+
     /** Everything a frame of drawing needs. */
     public record Ctx(SubmitNodeCollector snc, PoseStack ps, Vec3 cam, float partial, FxDraw.Basis basis, ClientLevel level) {
         public void draw(RenderType type, SubmitNodeCollector.CustomGeometryRenderer renderer) {
-            snc.submitCustomGeometry(ps, type, renderer);
+            snc.order(AFTER_ENTITY_LAYERS).submitCustomGeometry(ps, type, renderer);
         }
     }
 }

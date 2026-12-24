@@ -20,13 +20,14 @@ final class RoundEffects {
 
     private RoundEffects() {}
 
-    static void fireRound(ServerLevel level, LivingEntity t) {
+    /** @param sparing the hit is part of a chain: the burn must not kill before the finale */
+    static void fireRound(ServerLevel level, LivingEntity t, boolean sparing) {
         // our own burn (no vanilla fire overlay): 1 damage every 20 ticks while the aura is drawn
         for (int s = 20; s <= FIRE_TICKS; s += 20) {
             Scheduler.later(s, () -> {
                 if (t.isAlive() && !state(t).finale) {
-                    t.invulnerableTime = 0;
-                    t.hurtServer(level, level.damageSources().onFire(), 1f);
+                    if (sparing) hurtSparing(level, t, level.damageSources().onFire(), 1f);
+                    else hurt(level, t, level.damageSources().onFire(), 1f);
                 }
             });
         }

@@ -11,6 +11,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
@@ -32,8 +33,10 @@ import static com.rainbowgun.effect.TargetState.state;
  */
 public final class PrismEffects {
     public static final double RANGE = 64;
-    /** Low damage on purpose: rounds 1-6 set the target up, the finale kills. */
+    /** A loose shot, outside of any chain. */
     private static final float ROUND_DAMAGE = 2f;
+    /** Hits of a chain only set the target up: they never kill it, the finale does. */
+    private static final float CHAIN_DAMAGE = 1f;
 
     /** Who each shooter is chaining the prism on: 7 hits in a row on the same target, a miss breaks it. */
     private static final Map<UUID, UUID> COMBO = new HashMap<>();
@@ -122,8 +125,7 @@ public final class PrismEffects {
     private static void land(ServerLevel level, ServerPlayer shooter, LivingEntity target, Round round, boolean chained, int monoHits) {
         if (monoHits >= Round.COUNT) {
             // the seventh: no round effect, straight into that colour's mini finale
-            target.invulnerableTime = 0;
-            target.hurtServer(level, level.damageSources().indirectMagic(shooter, shooter), ROUND_DAMAGE);
+            hurtSparing(level, target, level.damageSources().indirectMagic(shooter, shooter), CHAIN_DAMAGE);
             MiniFinale.start(level, shooter, target, round);
             return;
         }
@@ -136,8 +138,10 @@ public final class PrismEffects {
             target.syncData(RainbowGun.MARKS);
         }
 
-        target.invulnerableTime = 0;
-        target.hurtServer(level, level.damageSources().indirectMagic(shooter, shooter), ROUND_DAMAGE);
+        boolean building = chained || monoHits > 0;
+        DamageSource source = level.damageSources().indirectMagic(shooter, shooter);
+        if (building) hurtSparing(level, target, source, CHAIN_DAMAGE);
+        else hurt(level, target, source, ROUND_DAMAGE);
 
         MutableComponent msg = Component.translatable(round.translationKey()).withColor(round.color)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.GRAY))
@@ -154,7 +158,7 @@ public final class PrismEffects {
         shooter.sendOverlayMessage(msg);
 
         switch (round) {
-            case RED -> RoundEffects.fireRound(level, target);
+            case RED -> RoundEffects.fireRound(level, target, building);
             case ORANGE -> RoundEffects.blast(level, shooter, target);
             case YELLOW -> RoundEffects.bolt(level, target);
             case GREEN -> RoundEffects.roots(level, target);

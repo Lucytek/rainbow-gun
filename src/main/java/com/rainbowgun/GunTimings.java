@@ -9,7 +9,7 @@ public final class GunTimings {
     /** Reload: gun turns toward the camera and the cylinder swings out. */
     public static final int RELOAD_OPEN = 12;
     /** Spent casings slide out and fall. */
-    public static final int RELOAD_EJECT = 9;
+    public static final int RELOAD_EJECT = 15;
     /** One round: comes in, is pushed into its chamber, the cylinder clicks to the next one. */
     public static final int RELOAD_PER_ROUND = 11;
     /** When, inside its slot, a round is seated. */

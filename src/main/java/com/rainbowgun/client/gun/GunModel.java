@@ -31,7 +31,7 @@ public final class GunModel {
 
     public static final float STEP = 360f / Round.COUNT;
     /** Cylinder axis height; the top chamber (CYL_Y + CHAMBER_R) lines up with the bore (2.65). */
-    public static final float CYL_Y = 1.53f, CYL_R = 2.0f, CHAMBER_R = 1.12f, HOLE_R = 0.5f;
+    public static final float CYL_Y = 1.53f, CYL_R = 2.0f, CHAMBER_R = 1.12f, BORE_R = 0.42f;
     /** Cylinder faces along u (rear -3.6, front 1.6); in model space z = -u. */
     public static final float CYL_REAR_U = -3.6f, CYL_FRONT_U = 1.6f;
     public static final float CRANE_X = -1.0f, CRANE_Y = -1.1f;
@@ -43,8 +43,8 @@ public final class GunModel {
     /** Emissive, always lit: the rainbow inlay along the rib, the grip medallion gem. */
     public static final Mesh INLAY = new Mesh(), MEDALLION_GEM = new Mesh();
     /** Per chamber, in cylinder space (origin on the cylinder axis). */
-    public static final Mesh[] FRONT_TIP = new Mesh[7], FRONT_HOLE = new Mesh[7], FLUTE_GLOW = new Mesh[7];
-    public static final Mesh[] REAR_LOADED = new Mesh[7], REAR_PRIMER = new Mesh[7], REAR_SPENT = new Mesh[7], REAR_EMPTY = new Mesh[7];
+    public static final Mesh[] FRONT_TIP = new Mesh[7], CASE_MOUTH = new Mesh[7], FLUTE_GLOW = new Mesh[7];
+    public static final Mesh[] REAR_LOADED = new Mesh[7], REAR_PRIMER = new Mesh[7], REAR_SPENT = new Mesh[7];
     /** A whole round along -Z from its base at the origin; the band glows in the round's colour. */
     public static final Mesh[] BULLET = new Mesh[7], BULLET_GLOW = new Mesh[7];
     public static final Mesh CASING = new Mesh();
@@ -207,8 +207,8 @@ public final class GunModel {
             }
         }
         Vector3f back = new Vector3f(0, 0, 1), front = new Vector3f(0, 0, -1), up = new Vector3f(0, 1, 0);
-        Geo.disc(CYLINDER, new Vector3f(0, 0, 3.6f), back, up, CYL_R - 0.25f, 42, BLUED, WHITE);
-        Geo.disc(CYLINDER, new Vector3f(0, 0, -1.6f), front, up, CYL_R - 0.2f, 42, BLUED, WHITE);
+        drilledFace(3.6f, back, CYL_R - 0.25f);
+        drilledFace(-1.6f, front, CYL_R - 0.2f);
         // ratchet star at the back, centre pin at the front
         Geo.lathe(CYLINDER, new Vector3f(0, 0, 3.6f), back, up, new float[]{0.01f, 0, 0.01f, 0.5f, 0.12f, 0.5f, 0.12f, 0}, 7, GOLD, WHITE, true, 0);
         Geo.disc(CYLINDER, new Vector3f(0, 0, -1.62f), front, up, 0.3f, 12, DARK, WHITE);
@@ -217,25 +217,24 @@ public final class GunModel {
             double a = Math.toRadians(chamberAngle(j));
             float cx = (float) Math.cos(a) * CHAMBER_R, cy = (float) Math.sin(a) * CHAMBER_R;
             FRONT_TIP[j] = new Mesh();
-            FRONT_HOLE[j] = new Mesh();
+            CASE_MOUTH[j] = new Mesh();
             REAR_LOADED[j] = new Mesh();
             REAR_PRIMER[j] = new Mesh();
             REAR_SPENT[j] = new Mesh();
-            REAR_EMPTY[j] = new Mesh();
             FLUTE_GLOW[j] = new Mesh();
-            // brass chamber rims on both faces (always there)
-            Geo.annulus(CYLINDER, new Vector3f(cx, cy, -1.615f), front, up, HOLE_R, HOLE_R + 0.1f, 18, BRASS, WHITE);
-            Geo.annulus(CYLINDER, new Vector3f(cx, cy, 3.615f), back, up, HOLE_R, HOLE_R + 0.1f, 18, BRASS, WHITE);
-            // front: gem tip of a loaded round peeking out, or the dark empty chamber
+            // the bore, open from face to face, with thin steel rims (no brass: an empty chamber must look empty)
+            Geo.lathe(CYLINDER, new Vector3f(cx, cy, 3.6f), front, up, new float[]{5.2f, BORE_R, 0, BORE_R}, 18, BLUED, 0xFF70707A, false, 0);
+            Geo.annulus(CYLINDER, new Vector3f(cx, cy, -1.615f), front, up, BORE_R, BORE_R + 0.05f, 18, POLISH, WHITE);
+            Geo.annulus(CYLINDER, new Vector3f(cx, cy, 3.615f), back, up, BORE_R, BORE_R + 0.05f, 18, POLISH, WHITE);
+            // front: gem tip of a loaded round peeking out, or the burnt mouth of a fired casing deep inside
             Geo.lathe(FRONT_TIP[j], new Vector3f(cx, cy, -1.6f), front, up,
                     new float[]{0.01f, 0, 0.01f, 0.5f, 0.1f, 0.47f, 0.26f, 0.3f, 0.36f, 0}, 7, GEM, WHITE, true, (float) a);
-            Geo.disc(FRONT_HOLE[j], new Vector3f(cx, cy, -1.612f), front, up, HOLE_R, 18, DARK, WHITE);
-            // rear: loaded case head with glowing primer, fired case head, or empty chamber
+            Geo.disc(CASE_MOUTH[j], new Vector3f(cx, cy, -0.4f), front, up, BORE_R, 18, DARK, WHITE);
+            // rear: loaded case head with glowing primer, or fired case head
             Geo.lathe(REAR_LOADED[j], new Vector3f(cx, cy, 3.6f), back, up, new float[]{0.01f, 0, 0.01f, 0.53f, 0.06f, 0.53f, 0.08f, 0.45f, 0.08f, 0}, 16, BRASS, WHITE, false, 0);
             Geo.disc(REAR_PRIMER[j], new Vector3f(cx, cy, 3.69f), back, up, 0.19f, 12, GLOW, WHITE);
             Geo.lathe(REAR_SPENT[j], new Vector3f(cx, cy, 3.6f), back, up, new float[]{0.01f, 0, 0.01f, 0.53f, 0.06f, 0.53f, 0.08f, 0.45f, 0.08f, 0}, 16, BRASS, 0xFF9A8A70, false, 0);
             Geo.disc(REAR_SPENT[j], new Vector3f(cx, cy, 3.685f), back, up, 0.19f, 12, DARK, WHITE);
-            Geo.disc(REAR_EMPTY[j], new Vector3f(cx, cy, 3.612f), back, up, HOLE_R, 18, DARK, WHITE);
             // a glowing strip at the bottom of the flute next to the chamber
             fluteGlow(FLUTE_GLOW[j], (float) Math.toRadians(chamberAngle(j) + STEP / 2));
         }
@@ -243,6 +242,57 @@ public final class GunModel {
         Geo.extrude(CRANE, new float[]{1.62f, 1.7f, 1.74f, 1.7f, 1.74f, -0.95f, 1.62f, -0.95f}, -1.15f, 0.35f, 0.02f, STEEL, WHITE);
         Geo.lathe(CRANE, P(1.6f, CYL_Y, 0), new Vector3f(0, 0, -1), new Vector3f(0, 1, 0),
                 new float[]{0, 0, 0, 0.27f, 2.6f, 0.27f, 2.6f, 0.38f, 3.0f, 0.38f, 3.05f, 0}, 10, POLISH, WHITE, false, 0);
+    }
+
+    /** An end face of the cylinder with its seven chambers drilled through: one wedge per chamber, with a round hole. */
+    private static void drilledFace(float z, Vector3f normal, float radius) {
+        int rays = 36;
+        double half = Math.toRadians(STEP / 2);
+        for (int j = 0; j < 7; j++) {
+            double mid = Math.toRadians(chamberAngle(j));
+            double cx = Math.cos(mid) * CHAMBER_R, cy = Math.sin(mid) * CHAMBER_R;
+            // directions seen from the hole centre: evenly spaced, plus the exact corners of the wedge
+            double[] dirs = new double[rays + 3];
+            for (int i = 0; i < rays; i++) dirs[i] = Math.PI * 2 * i / rays;
+            dirs[rays] = angleTo(-cx, -cy);
+            for (int s = 0; s < 2; s++) {
+                double edge = mid + (s == 0 ? -half : half);
+                dirs[rays + 1 + s] = angleTo(Math.cos(edge) * radius - cx, Math.sin(edge) * radius - cy);
+            }
+            java.util.Arrays.sort(dirs);
+            for (int i = 0; i < dirs.length; i++) {
+                double a = dirs[i], b = dirs[(i + 1) % dirs.length];
+                double ra = wedgeReach(cx, cy, a, mid, half, radius), rb = wedgeReach(cx, cy, b, mid, half, radius);
+                facePoint(cx, cy, a, BORE_R, z, normal);
+                facePoint(cx, cy, a, ra, z, normal);
+                facePoint(cx, cy, b, rb, z, normal);
+                facePoint(cx, cy, b, BORE_R, z, normal);
+            }
+        }
+    }
+
+    private static double angleTo(double x, double y) {
+        double a = Math.atan2(y, x);
+        return a < 0 ? a + Math.PI * 2 : a;
+    }
+
+    /** How far the wedge around {@code mid} extends from (cx, cy) in direction {@code dir}. */
+    private static double wedgeReach(double cx, double cy, double dir, double mid, double half, double radius) {
+        double dx = Math.cos(dir), dy = Math.sin(dir);
+        double along = cx * dx + cy * dy;
+        double reach = -along + Math.sqrt(along * along - (cx * cx + cy * cy) + radius * radius);
+        for (int s = -1; s <= 1; s += 2) {
+            // outward normal of this straight side of the wedge
+            double nx = -Math.sin(mid + s * half) * s, ny = Math.cos(mid + s * half) * s;
+            double toward = dx * nx + dy * ny;
+            if (toward > 1e-9) reach = Math.min(reach, -(cx * nx + cy * ny) / toward);
+        }
+        return reach;
+    }
+
+    private static void facePoint(double cx, double cy, double dir, double r, float z, Vector3f normal) {
+        float x = (float) (cx + Math.cos(dir) * r), y = (float) (cy + Math.sin(dir) * r);
+        m(CYLINDER, new Vector3f(x, y, z), normal, BLUED.u(x + CYL_R), BLUED.v(y + CYL_R));
     }
 
     private static void fluteGlow(Mesh m, float phi) {

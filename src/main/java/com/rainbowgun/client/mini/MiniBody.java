@@ -23,7 +23,7 @@ public final class MiniBody {
         pushed = null;
     }
 
-    private static boolean isTarget(LivingEntityRenderState st) {
+    static boolean isTarget(LivingEntityRenderState st) {
         if (!active || age >= gone || hiddenType == null || st.entityType != hiddenType) return false;
         ClientLevel level = Minecraft.getInstance().level;
         Entity e = level != null ? target(level) : null;

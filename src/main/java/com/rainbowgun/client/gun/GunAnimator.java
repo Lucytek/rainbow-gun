@@ -30,7 +30,7 @@ public final class GunAnimator {
         public int flashColor;
         /** Rounds travelling into their chamber: {round, chamber, back (px), out (px), tilt (deg)}. */
         public final List<float[]> moving = new ArrayList<>();
-        /** Ejected casings: {chamber, back, dx, dy, spin, scale}. */
+        /** Ejected casings: {chamber, back, dx, dy, spin, scale, cylinder angle they left at}. */
         public final List<float[]> casings = new ArrayList<>();
     }
 
@@ -113,9 +113,10 @@ public final class GunAnimator {
         if (t >= close + 10 && t < close + 14) p.rx += 3 * (float) Math.sin((t - close - 10) / 4 * Math.PI);
 
         float idle = -GunAnimPayload.reloadOldShots(param) * STEP;
-        // spin: to the first chamber during the eject, then one click per round
-        if (t < open) p.spin = idle;
-        else if (t < ejectEnd) p.spin = lerp(idle, loadSpin(order[0]), easeInOut((t - open) / GunTimings.RELOAD_EJECT));
+        // spin: still while the casings slide out, then to the first chamber, then one click per round
+        float turn = ejectEnd - 6;
+        if (t < turn) p.spin = idle;
+        else if (t < ejectEnd) p.spin = lerp(idle, loadSpin(order[0]), easeInOut((t - turn) / 6));
         else if (t < close) {
             int i = Math.min(spent - 1, (int) ((t - ejectEnd) / per));
             float in = t - ejectEnd - i * per;
@@ -134,12 +135,13 @@ public final class GunAnimator {
             if (te < 0) p.chamber[j] = wasSpent ? SPENT : EMPTY;
             else {
                 p.chamber[j] = EMPTY;
-                if (wasSpent && te < 9) {
-                    float slide = 3.6f * easeOut(Math.min(1, te / 3));
-                    float fly = Math.max(0, te - 3);
+                if (wasSpent && te < GunTimings.RELOAD_EJECT) {
+                    // the ejector rod pushes them all the way out, then they tumble down
+                    float slide = 3.6f * easeOut(te / 5);
+                    float fly = Math.max(0, te - 4);
                     float dir = (j % 2 == 0 ? 1 : -1) * (0.6f + j * 0.12f);
-                    float scale = te < 7 ? 1 : Math.max(0, 1 - (te - 7) / 2);
-                    p.casings.add(new float[]{j, slide + fly * 1.2f, fly * dir, -0.35f * fly * fly, fly * 55, scale});
+                    float scale = Math.min(1, (GunTimings.RELOAD_EJECT - te) / 2);
+                    p.casings.add(new float[]{j, slide + fly * 0.9f, fly * dir * 0.7f, -0.2f * fly * fly, fly * 40, scale, idle});
                 }
             }
             if (slot[j] < 0) continue;

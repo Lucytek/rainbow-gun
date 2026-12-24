@@ -55,6 +55,11 @@ neoForge {
                 systemProperty 'rainbowgun.autotest', System.getenv('RG_AUTOTEST')
                 programArguments.addAll '--quickPlaySingleplayer', 'New World', '--width', '1280', '--height', '720'
             }
+            // same test on a machine without a screen (needs a Vulkan driver, a software one is enough)
+            if (System.getenv('RG_HEADLESS')) {
+                systemProperty 'rainbowgun.headless', 'true'
+                systemProperty 'fml.earlyWindowControl', 'false'
+            }
         }
 
         server {
