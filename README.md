@@ -94,8 +94,10 @@ Tutto sta in `src/main/java/com/rainbowgun`.
 | `client/RainbowGunClient` | Tasti, HUD ed eventi del client |
 | `client/gun/`, `client/render/` | Modello, animazioni e disegno dell'arma |
 | `client/fx/` | Effetti dei singoli proiettili (`FireAura`, `Blast`, `Bolt`, `Roots`, `Ice`, `Lift`, `VoidBurst`) e di sparo |
+| `client/fx/trail/` | Le scie dei colpi in 3D: `Trail` è la base comune, poi una classe per colore; `ShotPath` è la traiettoria |
+| `client/fx/Solid`, `Glow` | Forme 3D ombreggiate e bagliori con volume, usati da scie e impatti |
 | `client/finale/` | Cinematica del Prisma completo: scena, cielo, nubi, raggio, impatto, titolo, camera |
-| `client/mini/` | Mini finali: una scena per colore (`PhoenixScene`, `FireworkScene`, ...), più corpo, particelle, titolo e camera |
+| `client/mini/` | Mini finali: una scena per colore (`PhoenixScene`, `FireworkScene`, ...), più corpo, corpo a pezzi (`BodyChunks`), particelle, titolo e camera |
 | `client/Dev*`, `AutoTestFlag` | Prove automatiche, attive solo in sviluppo |
 | `mixin/` | Agganci a camera, cielo e finestra del gioco |
 | `tools/` | Generatori di suoni, texture e modelli |

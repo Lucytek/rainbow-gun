@@ -192,20 +192,6 @@ public final class FxDraw {
         }
     }
 
-    /** Soft textured ribbon along a path (used for smoke and the dark void core). */
-    public static void ribbon(VertexConsumer vc, PoseStack.Pose pose, Vec3 cam, List<Vec3> pts, float[] width, int[] color, int light) {
-        for (int i = 0; i + 1 < pts.size(); i++) {
-            Vector3f pa = rel(pts.get(i), cam), pb = rel(pts.get(i + 1), cam);
-            Vector3f sa = side(pa, pb, width[i] * 0.5f), sb = side(pa, pb, width[i + 1] * 0.5f);
-            Vector3f n = new Vector3f(pa).negate().normalize();
-            float v0 = 0, v1 = 1;
-            put(vc, pose, new Vector3f(pa).sub(sa), color[i], 0, v0, light, n);
-            put(vc, pose, new Vector3f(pb).sub(sb), color[i + 1], 0, v1, light, n);
-            put(vc, pose, new Vector3f(pb).add(sb), color[i + 1], 1, v1, light, n);
-            put(vc, pose, new Vector3f(pa).add(sa), color[i], 1, v0, light, n);
-        }
-    }
-
     /** Lit textured tube through {@code pts}; the texture repeats every {@code vScale} blocks. */
     public static void tube(VertexConsumer vc, PoseStack.Pose pose, Vec3 cam, List<Vec3> pts, float[] radius, int segs, int color, int light, float vScale) {
         Vector3f prevE1 = null;
