@@ -60,8 +60,33 @@ I tasti si possono cambiare in *Opzioni → Controlli*.
 
 ## Crafting
 
-- **Rainbow Gun**: lingotti di ferro, diamante, frammento di ametista, lingotto d'oro e tronco di quercia scura scortecciato.
-- **Proiettili** (4 alla volta): pepita d'oro + polvere da sparo + frammento di ametista + la tintura del colore.
+Sette colpi a segno uccidono qualunque cosa, quindi la pistola si costruisce a fine gioco e ogni proiettile costa.
+
+**Rainbow Gun**: serve aver sconfitto un Wither.
+
+| | | |
+|---|---|---|
+| Lingotto di netherite | Lingotto di netherite | Lingotto di netherite |
+| Blocco di diamante | Stella del Nether | Blocco d'oro |
+| | Tronco di quercia scura scortecciato | Lingotto di netherite |
+
+**Proiettili**, 2 alla volta:
+
+| | | |
+|---|---|---|
+| | Diamante | |
+| Polvere da sparo | *Nucleo* | Frammento di ametista |
+| | Lingotto d'oro | |
+
+| Proiettile | Nucleo |
+|---|---|
+| 🔴 Rubino | Verga di blaze |
+| 🟠 Ambra | TNT |
+| 🟡 Topazio | Parafulmine |
+| 🟢 Smeraldo | Smeraldo |
+| 🔵 Zaffiro | Ghiaccio blu |
+| 🟣 Gravità | Membrana di phantom |
+| 🟪 Ametista | Guscio di shulker |
 
 ## Come si installa
 

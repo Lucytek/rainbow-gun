@@ -11,5 +11,6 @@ final class DevTests {
         DevMonoTest.tick();
         DevTrailTest.tick();
         DevLogoShots.tick();
+        DevRecipeTest.tick();
     }
 }

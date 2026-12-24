@@ -1,1 +1,20 @@
-{"type":"minecraft:crafting_shapeless","category":"equipment","ingredients":["minecraft:gold_nugget","minecraft:gunpowder","minecraft:amethyst_shard","minecraft:blue_dye"],"result":{"id":"rainbowgun:bullet_indigo","count":4}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " D ",
+    "PCA",
+    " G "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "P": "minecraft:gunpowder",
+    "C": "minecraft:phantom_membrane",
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "rainbowgun:bullet_indigo",
+    "count": 2
+  }
+}
